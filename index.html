@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhushan Lab | Premium Diagnostic & Health Testing Services</title>
+    <meta name="description" content="Book precise health tests & body checkups at Bhushan Lab. Experience smart home collection, fast and NABL-accredited reports, interactive trend analysis, and exclusive seasonal discounts.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <!-- Premium Glassmorphic Header -->
+    <header class="app-header">
+        <div class="container header-container">
+            <a href="#" class="logo-area" onclick="navigate('home')">
+                <div class="logo-icon-wrapper">
+                    <!-- Custom Inline SVG Logo -->
+                    <svg viewBox="0 0 24 24" width="28" height="28" class="main-logo-svg">
+                        <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Bhushan <span class="accent">Lab</span></span>
+                    <span class="brand-tagline">NABL Accredited Diagnostic Center</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home" class="nav-item active" data-target="home">Home</a>
+                <a href="#tests" class="nav-item" data-target="tests">Book Tests</a>
+                <a href="#offers" class="nav-item" data-target="offers">Offers</a>
+                <a href="#portal" class="nav-item" data-target="portal">Patient Portal</a>
+                <a href="#admin" class="nav-item" data-target="admin">Lab Management</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle-btn" class="icon-btn theme-toggle" title="Toggle Theme" aria-label="Toggle Theme">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.38-.38.38-1.02 0-1.41z"/>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+                    </svg>
+                </button>
+                <button class="cart-btn" onclick="toggleCartDrawer()">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M17.21 9l-4.38-6.56c-.18-.27-.51-.44-.83-.44-.32 0-.65.17-.83.44L6.79 9H2c-.55 0-1 .45-1 1v1c0 .55.45 1 1 1h1v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-8h1c.55 0 1-.45 1-1v-1c0-.55-.45-1-1-1h-4.79zM9 9l3-4.5L15 9H9zm9 11H6v-8h12v8zm-5-6h-2v4h2v-4z"/>
+                    </svg>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="btn btn-primary btn-sm book-nav-btn" onclick="navigate('tests')">Book Now</button>
+                <button class="hamburger-menu" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-nav-drawer" id="mobile-nav">
+        <a href="#home" class="mobile-nav-item active" data-target="home" onclick="toggleMobileMenu()">Home</a>
+        <a href="#tests" class="mobile-nav-item" data-target="tests" onclick="toggleMobileMenu()">Book Tests</a>
+        <a href="#offers" class="mobile-nav-item" data-target="offers" onclick="toggleMobileMenu()">Offers & Packages</a>
+        <a href="#portal" class="mobile-nav-item" data-target="portal" onclick="toggleMobileMenu()">Patient Portal</a>
+        <a href="#admin" class="mobile-nav-item" data-target="admin" onclick="toggleMobileMenu()">Lab Management</a>
+        <div class="mobile-nav-footer">
+            <button class="btn btn-primary w-full" onclick="toggleMobileMenu(); navigate('tests')">Book Appointment</button>
+        </div>
+    </div>
+
+    <!-- MAIN VIEWPORT CONTAINER -->
+    <main class="main-content">
+
+        <!-- ================= HOME VIEW ================= -->
+        <section id="home-view" class="app-view active">
+            <!-- Modern Hero Section -->
+            <div class="hero-section">
+                <div class="container hero-grid">
+                    <div class="hero-text-content">
+                        <div class="tag-badge">
+                            <span class="badge-dot animate-pulse"></span>
+                            NABL Accredited & Certified Lab
+                        </div>
+                        <h1>Modern Diagnostics <br><span class="gradient-text">Right at Your Doorstep</span></h1>
+                        <p class="hero-desc">Get ultra-precise clinical results from the comfort of your home. Bhushan Lab offers smart, digital, and color-coded reports with comprehensive trend tracking parameters to keep your health on track.</p>
+                        
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg ripple" onclick="navigate('tests')">
+                                Book Home Sample Collection
+                                <svg viewBox="0 0 24 24" width="18" height="18" style="margin-left: 8px;"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                            </button>
+                            <button class="btn btn-secondary btn-lg" onclick="navigate('portal')">
+                                Access Reports Portal
+                            </button>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="hero-stats">
+                            <div class="stat-card">
+                                <h3>500k+</h3>
+                                <p>Patients Served</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>120+</h3>
+                                <p>Test Parameters</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>99.9%</h3>
+                                <p>Report Accuracy</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-media-content">
+                        <div class="blob-bg"></div>
+                        <div class="hero-image-wrapper">
+                            <!-- Visual Banner Placeholder, will be backed by a nice dynamic gradient mockup -->
+                            <div class="mock-hero-illustration">
+                                <div class="floating-badge badge-1">
+                                    <div class="icon-circle teal-bg">
+                                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.89 12.5L12 15.82l6.11-3.32c.75-.41 1.22-1.18 1.22-2.03V9.89L12 13.5 4.67 9.5v.97c0 .85.47 1.62 1.22 2.03z"/></svg>
+                                    </div>
+                                    <div class="badge-text">
+                                        <strong>Fast Reports</strong>
+                                        <span>Within 12 Hours</span>
+                                    </div>
+                                </div>
+                                <div class="floating-badge badge-2">
+                                    <div class="icon-circle blue-bg">
+                                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                                    </div>
+                                    <div class="badge-text">
+                                        <strong>NABL Certified</strong>
+                                        <span>Gold Standard Lab</span>
+                                    </div>
+                                </div>
+                                <!-- Immersive modern dashboard visual simulation -->
+                                <div class="hero-interactive-dashboard">
+                                    <div class="dash-header">
+                                        <div class="dash-title">Bhushan Report Tracker</div>
+                                        <span class="dash-badge">Active</span>
+                                    </div>
+                                    <div class="dash-body">
+                                        <div class="dash-stat-group">
+                                            <span>Hemoglobin Hb:</span>
+                                            <span class="dash-val green-text">14.2 g/dL (Normal)</span>
+                                        </div>
+                                        <div class="dash-progress-track">
+                                            <div class="dash-progress-bar" style="width: 75%;"></div>
+                                        </div>
+                                        <div class="dash-chart-mock">
+                                            <svg viewBox="0 0 200 60" width="100%" height="45">
+                                                <path d="M 0,40 Q 30,10 60,35 T 120,15 T 180,30 T 200,10" fill="none" stroke="var(--primary-teal)" stroke-width="3"/>
+                                                <circle cx="60" cy="35" r="4" fill="var(--primary-teal)"/>
+                                                <circle cx="120" cy="15" r="4" fill="var(--primary-teal)"/>
+                                                <circle cx="180" cy="30" r="4" fill="var(--primary-teal)"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Discounts & Offers Carousel -->
+            <div class="section-divider"></div>
+            <div class="offers-carousel-section container">
+                <div class="section-title-wrapper flex-between">
+                    <div>
+                        <span class="section-subtitle">Promotional Highlights</span>
+                        <h2>Exclusive Lab Offers</h2>
+                    </div>
+                    <div class="carousel-nav-btns">
+                        <button class="nav-arrow-btn prev" id="slider-prev-btn">&larr;</button>
+                        <button class="nav-arrow-btn next" id="slider-next-btn">&rarr;</button>
+                    </div>
+                </div>
+                <!-- Interactive slider container -->
+                <div class="slider-wrapper">
+                    <div class="slider-track" id="promo-slider">
+                        <!-- Dynamic promo banners will be injected here by app.js -->
+                        <div class="promo-card gradient-teal">
+                            <div class="promo-content">
+                                <span class="promo-badge">Limited Time Offer</span>
+                                <h3>Full Body Health Checkup</h3>
+                                <p>64 Parameters included. Complete blood profile, liver, kidney, thyroid, lipid & sugar markers.</p>
+                                <div class="promo-price">
+                                    <span class="disc-price">₹999</span>
+                                    <span class="orig-price">₹1,999</span>
+                                    <span class="disc-perc">50% OFF</span>
+                                </div>
+                                <button class="btn btn-light btn-sm" onclick="addComboToCart('Comprehensive Full Body Checkup')">Add to Cart</button>
+                            </div>
+                            <div class="promo-decor">
+                                <svg viewBox="0 0 24 24" width="80" height="80" opacity="0.15"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                            </div>
+                        </div>
+                        <div class="promo-card gradient-blue">
+                            <div class="promo-content">
+                                <span class="promo-badge">Summer Special</span>
+                                <h3>Diabetes & Thyroid Combo</h3>
+                                <p>Comprehensive tracking of HbA1c, Fasting Blood Glucose, T3, T4, and TSH hormones.</p>
+                                <div class="promo-price">
+                                    <span class="disc-price">₹699</span>
+                                    <span class="orig-price">₹1,098</span>
+                                    <span class="disc-perc">36% OFF</span>
+                                </div>
+                                <button class="btn btn-light btn-sm" onclick="addComboToCart('Diabetes & Thyroid Combo')">Add to Cart</button>
+                            </div>
+                            <div class="promo-decor">
+                                <svg viewBox="0 0 24 24" width="80" height="80" opacity="0.15"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                            </div>
+                        </div>
+                        <div class="promo-card gradient-purple">
+                            <div class="promo-content">
+                                <span class="promo-badge">Senior Citizens</span>
+                                <h3>Active Wellness Screening</h3>
+                                <p>Designed for ages 60+. Kidney, liver, blood glucose, calcium, and bone density markers.</p>
+                                <div class="promo-price">
+                                    <span class="disc-price">₹899</span>
+                                    <span class="orig-price">₹1,699</span>
+                                    <span class="disc-perc">47% OFF</span>
+                                </div>
+                                <button class="btn btn-light btn-sm" onclick="addComboToCart('Active Wellness Screening')">Add to Cart</button>
+                            </div>
+                            <div class="promo-decor">
+                                <svg viewBox="0 0 24 24" width="80" height="80" opacity="0.15"><path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid Section -->
+            <div class="section-divider"></div>
+            <div class="features-section container">
+                <div class="section-title-wrapper text-center">
+                    <span class="section-subtitle">Why Choose Bhushan Lab?</span>
+                    <h2>Gold Standard In Diagnostics</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon teal-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                        </div>
+                        <h3>Home Sample Collection</h3>
+                        <p>Fully trained, certified, and vaccinated phlebotomists collect blood & urine samples right at your doorstep.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon blue-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/></svg>
+                        </div>
+                        <h3>NABL Certified Precise Results</h3>
+                        <p>Our labs follow high-quality clinical standards to ensure accuracy and reproducibility for all test variables.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon purple-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        </div>
+                        <h3>Smart Digital Reports</h3>
+                        <p>Forget boring papers. Access dynamic color-coded online report metrics with historical trend tracking graphs.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon amber-bg">
+                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <h3>Helpful Health Consultations</h3>
+                        <p>Book quick summary calls with our medical advisors to decode report levels and plan next steps.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQs accordion -->
+            <div class="section-divider"></div>
+            <div class="faq-section container">
+                <div class="section-title-wrapper text-center">
+                    <span class="section-subtitle">Got Questions?</span>
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>How do I book a home sample collection?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply navigate to the "Book Tests" tab, search for your required tests or comprehensive health profiles, add them to your cart, and click "Checkout". In our booking scheduler wizard, choose "Home Collection", select a date and time slot, enter your address details, and complete the booking! A certified Bhushan Lab phlebotomist will visit you.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>Is fasting required for all blood tests?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Fasting (typically 8-12 hours) is highly recommended for tests like Fasting Blood Glucose, Lipid Profile (Cholesterol), and Liver Function parameters. In our Test Catalog, each test displays clear patient preparation guidelines to help you prepare correctly.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>How will I get my reports and results?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Once your sample is processed and reviewed by our clinical pathologists (typically within 12-24 hours), you will receive an SMS and email notification. You can immediately log into the **Patient Portal** using your mobile number and Booking/Patient ID to view, trend, and download your fully digital, printable report.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
+                            <span>Can I add multiple family members in a single booking?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! During our checkout process, you can easily select individual tests for yourself and also add customized combo packages. For a highly personalized booking, you can fill out the primary patient details and add custom collection notes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= TESTS CATALOG VIEW ================= -->
+        <section id="tests-view" class="app-view">
+            <div class="container catalog-layout-grid">
+                <!-- Main Catalog Area -->
+                <div class="catalog-main-content">
+                    <div class="catalog-header-panel">
+                        <div>
+                            <span class="section-subtitle">Catalog Directory</span>
+                            <h2>Available Diagnostics & Health Profiles</h2>
+                        </div>
+                        <!-- Search & Categories -->
+                        <div class="catalog-controls">
+                            <div class="search-bar-wrapper">
+                                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                                <input type="text" id="test-search-input" placeholder="Search tests (e.g. CBC, Cholesterol, Thyroid...)" onkeyup="filterTests()">
+                            </div>
+                            <div class="category-filters-scroll" id="catalog-category-filters">
+                                <!-- Categories dynamically populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tests Grid -->
+                    <div class="tests-grid-wrapper" id="tests-display-grid">
+                        <!-- Dynamic Test Cards Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Side Cart Summary Panel -->
+                <aside class="catalog-cart-panel" id="cart-drawer">
+                    <div class="cart-panel-header">
+                        <h3>Selected Items Cart (<span id="cart-drawer-count">0</span>)</h3>
+                        <button class="cart-close-mobile-btn" onclick="toggleCartDrawer()">&times;</button>
+                    </div>
+                    <div class="cart-items-list" id="cart-items-container">
+                        <!-- Cart Items injected by JS -->
+                    </div>
+                    <div class="cart-summary-footer">
+                        <div class="cart-subtotal-row">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal-val">₹0</span>
+                        </div>
+                        <div class="cart-subtotal-row discount-row" style="display: none;">
+                            <span>Promo Discount:</span>
+                            <span id="cart-discount-val">-₹0</span>
+                        </div>
+                        <div class="cart-total-row">
+                            <span>Grand Total:</span>
+                            <span id="cart-total-val">₹0</span>
+                        </div>
+                        <button class="btn btn-primary w-full btn-lg checkout-btn" id="proceed-checkout-btn" onclick="openBookingWizard()" disabled>
+                            Proceed to Book Appointment
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+
+        <!-- ================= OFFERS & DISCOUNTS VIEW ================= -->
+        <section id="offers-view" class="app-view">
+            <div class="container text-center">
+                <span class="section-subtitle">Promotional Center</span>
+                <h2>Active Promotional Codes & Health Deals</h2>
+                <p class="section-desc max-width-600">Enjoy exclusive savings on comprehensive testing diagnostics and premium packages. Select or copy a promotional code to use during your checkout scheduler!</p>
+            </div>
+
+            <div class="container active-coupons-grid" id="offers-coupons-display">
+                <!-- Coupons list dynamically rendered by JS -->
+            </div>
+
+            <!-- Health Combo Package Builder -->
+            <div class="section-divider"></div>
+            <div class="combo-builder-section container">
+                <div class="combo-builder-grid">
+                    <div class="combo-builder-text">
+                        <span class="tag-badge">Special Program</span>
+                        <h2>Design Your Own Custom Combo Package!</h2>
+                        <p>Bhushan Lab rewards health-conscious families. Select any **three or more separate individual tests** and our smart booking engine will dynamically bundle them into a **Custom Health Combo**, automatically applying a **bonus 15% custom bundle discount** on top of existing code reductions!</p>
+                        <div class="bullet-list">
+                            <div class="bullet-item">
+                                <span class="bullet-check">&checkmark;</span>
+                                <span>Add 3+ tests to active cart</span>
+                            </div>
+                            <div class="bullet-item">
+                                <span class="bullet-check">&checkmark;</span>
+                                <span>Immediate 15% custom bundle savings applied automatically</span>
+                            </div>
+                            <div class="bullet-item">
+                                <span class="bullet-check">&checkmark;</span>
+                                <span>Stackable with active general promotional coupon codes!</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="navigate('tests')">Select Tests Now</button>
+                    </div>
+                    <div class="combo-builder-visual">
+                        <div class="glass-card combo-status-card">
+                            <h4>Dynamic Combo Tracker</h4>
+                            <div class="combo-steps">
+                                <div class="combo-step active" id="combo-st-1">
+                                    <div class="combo-step-circle">1</div>
+                                    <span>Select Test 1</span>
+                                </div>
+                                <div class="combo-step" id="combo-st-2">
+                                    <div class="combo-step-circle">2</div>
+                                    <span>Select Test 2</span>
+                                </div>
+                                <div class="combo-step" id="combo-st-3">
+                                    <div class="combo-step-circle">3</div>
+                                    <span>Select Test 3 & Save!</span>
+                                </div>
+                            </div>
+                            <div class="combo-saving-badge" id="combo-savings-text">Add items to unlock Combo discount</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PATIENT PORTAL VIEW ================= -->
+        <section id="portal-view" class="app-view">
+            <div class="container portal-main-container">
+                <!-- Simulated Portal Authentication Form -->
+                <div class="portal-auth-card glass-card" id="portal-login-card">
+                    <div class="auth-header text-center">
+                        <div class="auth-icon-circle">
+                            <svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 10V7h-2v5H8l4 4 4-4h-3z"/></svg>
+                        </div>
+                        <h2>Patient Reports Portal</h2>
+                        <p>Log in securely using your mobile number and Patient ID/Booking ID to view medical reports & tracking metrics.</p>
+                    </div>
+                    
+                    <form id="portal-login-form" onsubmit="handlePortalLogin(event)">
+                        <div class="form-group">
+                            <label for="login-mobile">Registered Mobile Number</label>
+                            <input type="tel" id="login-mobile" placeholder="e.g. 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-id">Booking ID / Patient ID</label>
+                            <input type="text" id="login-id" placeholder="e.g. BL-1001" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full btn-lg">Access My Records</button>
+                    </form>
+                    
+                    <div class="demo-credentials-helper">
+                        <strong>Quick Demo Credentials:</strong>
+                        <p>Mobile: <code id="demo-mob">9876543210</code> | Booking ID: <code id="demo-bid">BL-1001</code></p>
+                        <p class="small-text">(You can also create a brand new booking via the "Book Tests" tab and use those credentials immediately!)</p>
+                    </div>
+                </div>
+
+                <!-- Patient Dashboard (Visible after login) -->
+                <div class="portal-dashboard-wrapper" id="portal-dashboard" style="display: none;">
+                    <div class="dashboard-header flex-between">
+                        <div>
+                            <span class="section-subtitle">Welcome Back</span>
+                            <h2 id="patient-name-display">Patient Name</h2>
+                            <p class="small-text">Mobile: <span id="patient-mobile-display"></span></p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="handlePortalLogout()">Log Out</button>
+                    </div>
+
+                    <!-- Dashboard Layout -->
+                    <div class="dashboard-grid">
+                        <!-- Left Panel: Bookings and Reports List -->
+                        <div class="dashboard-left-panel">
+                            <h3 class="panel-title">My Test Records & Appointments</h3>
+                            <div class="bookings-history-list" id="bookings-history-container">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Health Trend Analysis -->
+                        <div class="dashboard-right-panel glass-card">
+                            <h3 class="panel-title">Smart Health Biomarker Trends</h3>
+                            <p class="panel-desc">Visual historical variations in core health indicators from your completed lab panels.</p>
+                            
+                            <div class="trend-select-control">
+                                <label for="trend-parameter-select">Select Biomarker:</label>
+                                <select id="trend-parameter-select" onchange="updateTrendChart()">
+                                    <option value="hemoglobin">Hemoglobin (Hb)</option>
+                                    <option value="blood_sugar">Fasting Blood Sugar</option>
+                                    <option value="cholesterol">Total Cholesterol</option>
+                                    <option value="tsh">TSH (Thyroid Hormone)</option>
+                                </select>
+                            </div>
+
+                            <!-- Trend Chart Area -->
+                            <div class="biomarker-chart-container">
+                                <div class="chart-canvas-wrapper">
+                                    <!-- Dynamic SVG Line Chart -->
+                                    <svg viewBox="0 0 400 200" width="100%" height="200" id="portal-trend-chart-svg">
+                                        <!-- Chart lines injected by JS -->
+                                    </svg>
+                                </div>
+                                <div class="chart-legend-grid">
+                                    <div class="legend-item"><span class="legend-dot normal"></span><span>Normal Range</span></div>
+                                    <div class="legend-item"><span class="legend-dot border-line"></span><span>Your Lab Readings</span></div>
+                                </div>
+                            </div>
+
+                            <div class="trend-summary-box" id="trend-summary-feedback">
+                                <!-- Dynamic trend insight text -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= LAB MANAGEMENT / ADMIN VIEW ================= -->
+        <section id="admin-view" class="app-view">
+            <div class="container">
+                <div class="admin-header flex-between">
+                    <div>
+                        <span class="section-subtitle">Operational Hub</span>
+                        <h2>Bhushan Lab Operations Portal</h2>
+                        <p class="section-desc">Manage customer bookings, compile diagnostic values, post digital report cards, and administer coupon promotions.</p>
+                    </div>
+                    <div class="admin-quick-switches">
+                        <button class="btn btn-secondary btn-sm" onclick="seedMockBookings()">Reset Demo Data</button>
+                    </div>
+                </div>
+
+                <!-- Admin Multi-tabs -->
+                <div class="admin-tabs-row">
+                    <button class="admin-tab-btn active" onclick="switchAdminTab('bookings')">Bookings Manager</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('coupons')">Coupon Campaigns</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('catalog')">Test Catalog Editor</button>
+                </div>
+
+                <!-- Tab 1: Bookings Management -->
+                <div class="admin-tab-content active" id="admin-tab-bookings">
+                    <div class="glass-card table-responsive-wrapper">
+                        <div class="table-search-header flex-between">
+                            <h4>All Registered Bookings & Statuses</h4>
+                            <input type="text" id="admin-booking-search" placeholder="Search by Booking ID or Patient Name..." onkeyup="filterAdminBookings()">
+                        </div>
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Patient Details</th>
+                                    <th>Selected Tests</th>
+                                    <th>Total Paid</th>
+                                    <th>Status</th>
+                                    <th>Report Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bookings-table-body">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Coupon Manager -->
+                <div class="admin-tab-content" id="admin-tab-coupons">
+                    <div class="admin-coupon-layout">
+                        <!-- Coupon Form -->
+                        <div class="glass-card coupon-form-panel">
+                            <h4>Launch New Discount Promotion</h4>
+                            <form id="admin-new-coupon-form" onsubmit="handleCreateCoupon(event)">
+                                <div class="form-group">
+                                    <label for="new-coupon-code">Coupon Code (Uppercase)</label>
+                                    <input type="text" id="new-coupon-code" placeholder="e.g. SUMMERSAVE" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-coupon-discount">Discount Percentage (%)</label>
+                                    <input type="number" id="new-coupon-discount" min="5" max="90" placeholder="e.g. 25" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-coupon-expiry">Expiry Date</label>
+                                    <input type="date" id="new-coupon-expiry" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-coupon-desc">Promotion Summary</label>
+                                    <input type="text" id="new-coupon-desc" placeholder="e.g. Get 25% off on all full body profile panels" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-full">Create & Publish Coupon</button>
+                            </form>
+                        </div>
+
+                        <!-- Active Coupon list -->
+                        <div class="glass-card coupon-list-panel">
+                            <h4>Live Active Campaigns</h4>
+                            <div class="live-coupons-list" id="admin-coupons-container">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Test Catalog Editor -->
+                <div class="admin-tab-content" id="admin-tab-catalog">
+                    <div class="admin-catalog-layout">
+                        <!-- Add Test Form -->
+                        <div class="glass-card catalog-form-panel">
+                            <h4>Add New Diagnostic Test / Panel</h4>
+                            <form id="admin-new-test-form" onsubmit="handleCreateTest(event)">
+                                <div class="form-group">
+                                    <label for="new-test-name">Test / Package Name</label>
+                                    <input type="text" id="new-test-name" placeholder="e.g. Complete Thyroid Panel" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-test-category">Category</label>
+                                    <select id="new-test-category" required>
+                                        <option value="Popular Tests">Popular Tests</option>
+                                        <option value="Full Body Packages">Full Body Packages</option>
+                                        <option value="Diabetes Care">Diabetes Care</option>
+                                        <option value="Heart Health">Heart Health</option>
+                                        <option value="General Diagnostics">General Diagnostics</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="new-test-price">Original Price (₹)</label>
+                                        <input type="number" id="new-test-price" min="1" placeholder="e.g. 599" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-test-discount">Discount Price (₹)</label>
+                                        <input type="number" id="new-test-discount" min="0" placeholder="e.g. 449">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="new-test-tat">Turnaround Time (TAT)</label>
+                                        <input type="text" id="new-test-tat" placeholder="e.g. 12 Hours" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-test-params">Parameters Count</label>
+                                        <input type="number" id="new-test-params" min="1" placeholder="e.g. 3" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-test-prep">Patient Preparation Guidelines</label>
+                                    <input type="text" id="new-test-prep" placeholder="e.g. Fasting 8-10 hours required" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-full">Add to Catalog Directory</button>
+                            </form>
+                        </div>
+
+                        <!-- Current catalog manager list -->
+                        <div class="glass-card catalog-list-panel">
+                            <h4>Active Directory List</h4>
+                            <div class="table-responsive-wrapper">
+                                <table class="admin-data-table small-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Test Details</th>
+                                            <th>Price (INR)</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-catalog-table-body">
+                                        <!-- Injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= BOOKING WIZARD MODAL ================= -->
+    <div class="modal-backdrop" id="booking-modal-overlay">
+        <div class="modal-card">
+            <!-- Header -->
+            <div class="modal-header">
+                <h3>Diagnostic Booking Scheduler</h3>
+                <button class="modal-close-btn" onclick="closeBookingWizard()">&times;</button>
+            </div>
+            
+            <!-- Wizard Steps Progress Bar -->
+            <div class="wizard-steps-track">
+                <div class="wizard-step active" id="wizard-s-1">
+                    <div class="step-dot">1</div>
+                    <span>Patient Details</span>
+                </div>
+                <div class="wizard-step" id="wizard-s-2">
+                    <div class="step-dot">2</div>
+                    <span>Pricing & Code</span>
+                </div>
+                <div class="wizard-step" id="wizard-s-3">
+                    <div class="step-dot">3</div>
+                    <span>Date & Time</span>
+                </div>
+                <div class="wizard-step" id="wizard-s-4">
+                    <div class="step-dot">4</div>
+                    <span>Receipt</span>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="wizard-content-body">
+                <!-- Step 1: Patient details form -->
+                <div class="wizard-step-panel active" id="wizard-panel-1">
+                    <h4>Step 1: Patient Demographic Details</h4>
+                    <form id="wizard-patient-form">
+                        <div class="form-group">
+                            <label for="book-patient-name">Patient Full Name</label>
+                            <input type="text" id="book-patient-name" placeholder="Enter patient name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-patient-age">Age (Years)</label>
+                                <input type="number" id="book-patient-age" min="1" max="120" placeholder="e.g. 34" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-patient-gender">Gender</label>
+                                <select id="book-patient-gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-patient-mobile">Registered Mobile</label>
+                                <input type="tel" id="book-patient-mobile" placeholder="10-digit number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-patient-email">Email Address</label>
+                                <input type="email" id="book-patient-email" placeholder="e.g. name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-collection-type">Sample Collection Preference</label>
+                            <select id="book-collection-type" onchange="toggleAddressField()" required>
+                                <option value="Lab Walk-in">Walk-in at Bhushan Lab Diagnostic Center</option>
+                                <option value="Home Collection" selected>Free Home Sample Collection (Recommended)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="address-field-group">
+                            <label for="book-patient-address">Home Collection Address</label>
+                            <textarea id="book-patient-address" rows="2" placeholder="Complete home/office address details" required></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Pricing review & coupon code application -->
+                <div class="wizard-step-panel" id="wizard-panel-2">
+                    <h4>Step 2: Pricing & Code Review</h4>
+                    <div class="booking-receipt-checkout-card">
+                        <div class="selected-items-review-list" id="wizard-cart-items-preview">
+                            <!-- Selected tests list -->
+                        </div>
+                        <div class="checkout-divider"></div>
+                        
+                        <!-- Promo Code field -->
+                        <div class="coupon-apply-action">
+                            <input type="text" id="wizard-promo-input" placeholder="Enter coupon code (e.g. WELCOME20)">
+                            <button class="btn btn-secondary" onclick="applyWizardCoupon()">Apply Code</button>
+                        </div>
+                        <div class="coupon-status-toast" id="wizard-promo-status"></div>
+
+                        <div class="checkout-divider"></div>
+                        
+                        <!-- Invoice list -->
+                        <div class="pricing-summary-breakdown">
+                            <div class="price-summary-item">
+                                <span>Cart Subtotal:</span>
+                                <span id="wiz-subtotal-val">₹0</span>
+                            </div>
+                            <div class="price-summary-item discount-row" id="wiz-combo-row" style="display: none;">
+                                <span class="green-text">Stacking Combo Discount (15%):</span>
+                                <span id="wiz-combo-val" class="green-text">-₹0</span>
+                            </div>
+                            <div class="price-summary-item discount-row" id="wiz-coupon-row" style="display: none;">
+                                <span class="green-text">Coupon Applied Discount:</span>
+                                <span id="wiz-coupon-val" class="green-text">-₹0</span>
+                            </div>
+                            <div class="price-summary-item home-delivery-row">
+                                <span>Home Collection Fees:</span>
+                                <span class="green-text">FREE</span>
+                            </div>
+                            <div class="checkout-divider"></div>
+                            <div class="price-summary-item grand-total-item">
+                                <span>Total Amount to Pay:</span>
+                                <span id="wiz-grand-total-val">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Date and time slot picker -->
+                <div class="wizard-step-panel" id="wizard-panel-3">
+                    <h4>Step 3: Appointment Date & Time Slots</h4>
+                    <div class="scheduler-grid">
+                        <div class="form-group">
+                            <label for="book-appointment-date">Select Appointment Date</label>
+                            <input type="date" id="book-appointment-date" onchange="generateTimeSlots()" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Choose Preferred Time Slot</label>
+                            <div class="time-slots-grid" id="wizard-time-slots-container">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Booking success / final receipt details -->
+                <div class="wizard-step-panel" id="wizard-panel-4">
+                    <div class="booking-success-message text-center">
+                        <div class="success-checkmark-circle">
+                            <svg viewBox="0 0 24 24" width="48" height="48" class="success-svg-check"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M20 6L9 17l-5-5"/></svg>
+                        </div>
+                        <h2>Appointment Confirmed!</h2>
+                        <p class="success-desc">Thank you for booking with Bhushan Lab. A confirmation SMS with laboratory login credentials has been sent to your registered mobile number.</p>
+                        
+                        <!-- Print Ticket Visual -->
+                        <div class="visual-ticket-card">
+                            <div class="ticket-brand">Bhushan Diagnostic Lab Receipt</div>
+                            <div class="ticket-body">
+                                <div class="ticket-row"><span>Booking Reference:</span><strong id="rec-ref-id">BL-1002</strong></div>
+                                <div class="ticket-row"><span>Patient Name:</span><span id="rec-pat-name">Patient Name</span></div>
+                                <div class="ticket-row"><span>Mobile Registered:</span><span id="rec-pat-mobile">9876543210</span></div>
+                                <div class="ticket-row"><span>Scheduled Slot:</span><strong id="rec-sched-slot">26-May-2026 at 09:00 AM</strong></div>
+                                <div class="ticket-row"><span>Selected Panels:</span><span id="rec-panels-list">Complete Blood Count</span></div>
+                                <div class="ticket-row"><span>Total Amount Paid:</span><strong id="rec-paid-amt">₹249</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer / Actions buttons row -->
+            <div class="modal-footer flex-between">
+                <button class="btn btn-secondary" id="wiz-back-btn" onclick="wizardGoBack()" style="visibility: hidden;">Back</button>
+                <button class="btn btn-primary" id="wiz-next-btn" onclick="wizardGoNext()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= HIGH FIDELITY REPORT LIGHTBOX VIEWER ================= -->
+    <div class="modal-backdrop" id="report-modal-overlay">
+        <div class="modal-card report-modal-card">
+            <div class="modal-header">
+                <h3>Bhushan Lab Diagnostic Report Viewer</h3>
+                <button class="modal-close-btn" onclick="closeReportViewer()">&times;</button>
+            </div>
+            <div class="report-viewer-content" id="report-pdf-layout">
+                <!-- Header of PDF -->
+                <div class="pdf-header flex-between">
+                    <div class="pdf-brand-area">
+                        <h2>Bhushan Diagnostic Lab</h2>
+                        <p class="small-text">NABL Accredited Lab | Lic. No: NABL-8742</p>
+                        <p class="small-text">Email: care@bhushanlab.com | Tel: +91 11-40402020</p>
+                    </div>
+                    <div class="pdf-reference-details text-right">
+                        <p><strong>Booking ID:</strong> <span id="pdf-booking-id">BL-1001</span></p>
+                        <p><strong>Date Collected:</strong> <span id="pdf-date-collected">24-May-2026</span></p>
+                        <p><strong>Date Reported:</strong> <span id="pdf-date-reported">24-May-2026</span></p>
+                    </div>
+                </div>
+                <div class="pdf-divider"></div>
+                <!-- Patient Info Row -->
+                <div class="pdf-patient-info-row flex-between">
+                    <div>
+                        <p><strong>Patient Name:</strong> <span id="pdf-patient-name">Adhav Sharma</span></p>
+                        <p><strong>Age / Gender:</strong> <span id="pdf-patient-age-gender">25 / Male</span></p>
+                    </div>
+                    <div class="text-right">
+                        <p><strong>Referred By:</strong> Self Referral</p>
+                        <p><strong>Registered Mobile:</strong> <span id="pdf-patient-mobile">9876543210</span></p>
+                    </div>
+                </div>
+                <div class="pdf-divider"></div>
+                
+                <!-- Report Metrics Table -->
+                <div class="pdf-table-wrapper">
+                    <table class="pdf-metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Test Parameter Name</th>
+                                <th>Observed Value</th>
+                                <th>Reference Range / Unit</th>
+                                <th>Status / Interpretation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pdf-metrics-table-body">
+                            <!-- Injected dynamically by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Clinical Footer -->
+                <div class="pdf-clinical-signatures flex-between">
+                    <div class="signature-box text-center">
+                        <span class="sig-image">Dr. Anil Bhushan</span>
+                        <strong>Dr. Anil Bhushan, MD</strong>
+                        <span>Chief Clinical Pathologist</span>
+                    </div>
+                    <div class="signature-box text-center">
+                        <span class="sig-image">Rakesh Verma</span>
+                        <strong>Rakesh Verma</strong>
+                        <span>Senior Lab Technologist</span>
+                    </div>
+                </div>
+                <div class="pdf-disclaimer">
+                    <p><strong>Disclaimer:</strong> This is a digitally signed computer-generated report. These values reflect clinical states during sample processing and should be interpreted by a registered medical practitioner.</p>
+                </div>
+            </div>
+            <div class="modal-footer flex-end">
+                <button class="btn btn-secondary" onclick="closeReportViewer()">Close</button>
+                <button class="btn btn-primary" onclick="printReportLayout()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" style="margin-right: 6px;"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                    Print / Save Report PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= EDIT MOCK VALUES IN ADMIN MODAL ================= -->
+    <div class="modal-backdrop" id="edit-report-modal-overlay">
+        <div class="modal-card edit-values-modal">
+            <div class="modal-header">
+                <h3>Compile Observed Lab Readings</h3>
+                <button class="modal-close-btn" onclick="closeEditReportModal()">&times;</button>
+            </div>
+            <div class="modal-content-body">
+                <p>Booking ID: <strong id="edit-val-booking-id">BL-1001</strong> | Patient: <strong id="edit-val-patient-name">Patient</strong></p>
+                <p class="small-text">Input actual numerical findings for each diagnostic test parameter below. Ensure readings match general ranges for proper visual interpretation.</p>
+                
+                <form id="edit-report-values-form" onsubmit="saveEditedReportValues(event)">
+                    <div class="edit-parameters-inputs-list" id="edit-parameters-inputs-container">
+                        <!-- Injected by JS based on booked tests -->
+                    </div>
+                    <button type="submit" style="display: none;"></button>
+                </form>
+            </div>
+            <div class="modal-footer flex-end">
+                <button class="btn btn-secondary" onclick="closeEditReportModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="triggerSaveReportValues()">Save & Release Reports</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= GLOBAL TOAST NOTIFICATION SYSTEM ================= -->
+    <div class="toast-notification" id="app-toast-container"></div>
+
+    <!-- Core App JS -->
+    <script src="assets/app.js"></script>
+</body>
+</html>
