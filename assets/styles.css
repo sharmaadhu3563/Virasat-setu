@@ -779,6 +779,7 @@ a {
 /* Promo Card Banner Designs */
 .promo-card {
     width: 440px;
+    max-width: calc(100vw - 48px);
     border-radius: var(--radius-md);
     padding: 28px;
     color: var(--text-light);
@@ -2099,6 +2100,20 @@ a {
 /* --------------------------------------------------------------------------
    14. MOBILE LAYOUT RESPONSIVENESS MEDIA QUERIES
    -------------------------------------------------------------------------- */
+.hamburger-menu.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger-menu.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.category-filters-scroll::-webkit-scrollbar {
+    display: none;
+}
+
 @media (max-width: 1024px) {
     .catalog-layout-grid {
         grid-template-columns: 1fr;
@@ -2108,8 +2123,9 @@ a {
     .catalog-cart-panel {
         position: fixed;
         top: 76px;
-        right: -360px;
-        width: 340px;
+        right: -100%;
+        width: 100%;
+        max-width: 340px;
         height: calc(100vh - 76px);
         z-index: 90;
         border-radius: 0;
@@ -2164,6 +2180,49 @@ a {
     }
     .form-row {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 580px) {
+    .wizard-steps-track {
+        padding: 12px 16px;
+    }
+    .wizard-step span {
+        display: none; /* Hide step names on small screens */
+    }
+    .wizard-step {
+        gap: 0;
+    }
+    .modal-card {
+        max-height: 96vh;
+        border-radius: var(--radius-md);
+    }
+    .modal-header, .modal-footer {
+        padding: 14px 18px;
+    }
+    .wizard-content-body {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .promo-card {
+        padding: 20px;
+    }
+    .promo-card h3 {
+        font-size: 1.25rem;
+    }
+    .disc-price {
+        font-size: 1.35rem;
+    }
+    .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        padding: 0 16px;
+    }
+    .hero-actions .btn {
+        width: 100%;
     }
 }
 

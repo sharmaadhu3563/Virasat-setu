@@ -308,11 +308,17 @@ if (sliderPrev && sliderNext && promoSlider) {
 }
 
 function updateSliderPosition() {
-    if (!promoSlider) return;
-    const cardWidth = 464; // Card width 440px + gap 24px
+    if (!promoSlider || promoSlider.children.length === 0) return;
+    const firstCard = promoSlider.children[0];
+    const cardWidth = firstCard.offsetWidth + 24; // Dynamic card width + gap 24px
     promoSlider.style.transform = `translateX(-${sliderIndex * cardWidth}px)`;
     promoSlider.style.transition = "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)";
 }
+
+// Ensure carousel layout updates on screen resize/orientation change
+window.addEventListener("resize", () => {
+    updateSliderPosition();
+});
 
 // --------------------------------------------------------------------------
 // 5. THEME SWITCHING (LIGHT & DARK INTERACTIVE CONTROLS)
