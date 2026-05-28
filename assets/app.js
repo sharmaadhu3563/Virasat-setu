@@ -714,6 +714,7 @@ function wizardGoNext() {
         const collection = document.getElementById("book-collection-type").value;
         const address = document.getElementById("book-patient-address").value.trim();
         const pincode = document.getElementById("book-patient-pincode") ? document.getElementById("book-patient-pincode").value.trim() : "";
+        const landmark = document.getElementById("book-patient-landmark") ? document.getElementById("book-patient-landmark").value.trim() : "";
 
         if (!name || !age || !gender || !mobile || (collection === 'Home Collection' && (!address || !pincode))) {
             showToast("Missing Fields", "Please complete all patient demographic data points.");
@@ -875,6 +876,7 @@ function submitAppointmentBooking() {
     const collection = document.getElementById("book-collection-type").value;
     const address = document.getElementById("book-patient-address").value.trim();
     const pincode = document.getElementById("book-patient-pincode") ? document.getElementById("book-patient-pincode").value.trim() : "";
+    const landmark = document.getElementById("book-patient-landmark") ? document.getElementById("book-patient-landmark").value.trim() : "";
     const date = document.getElementById("book-appointment-date").value;
 
     if (!selectedTimeSlotStr) {
@@ -882,7 +884,7 @@ function submitAppointmentBooking() {
         return;
     }
 
-    const fullAddress = address + (pincode ? `, Pincode: ${pincode}` : "");
+    const fullAddress = address + (landmark ? `, Landmark: ${landmark}` : "") + (pincode ? `, Pincode: ${pincode}` : "");
 
     // Final calculations
     const subtotal = State.cart.reduce((acc, item) => acc + item.discountPrice, 0);
