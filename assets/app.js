@@ -713,8 +713,9 @@ function wizardGoNext() {
         const email = document.getElementById("book-patient-email").value.trim();
         const collection = document.getElementById("book-collection-type").value;
         const address = document.getElementById("book-patient-address").value.trim();
+        const pincode = document.getElementById("book-patient-pincode") ? document.getElementById("book-patient-pincode").value.trim() : "";
 
-        if (!name || !age || !gender || !mobile || !email || (collection === 'Home Collection' && !address)) {
+        if (!name || !age || !gender || !mobile || !email || (collection === 'Home Collection' && (!address || !pincode))) {
             showToast("Missing Fields", "Please complete all patient demographic data points.");
             return;
         }
@@ -873,12 +874,15 @@ function submitAppointmentBooking() {
     const email = document.getElementById("book-patient-email").value.trim();
     const collection = document.getElementById("book-collection-type").value;
     const address = document.getElementById("book-patient-address").value.trim();
+    const pincode = document.getElementById("book-patient-pincode") ? document.getElementById("book-patient-pincode").value.trim() : "";
     const date = document.getElementById("book-appointment-date").value;
 
     if (!selectedTimeSlotStr) {
         showToast("Choose Time Slot", "Please select a preferred visual calendar time slot.");
         return;
     }
+
+    const fullAddress = address + (pincode ? `, Pincode: ${pincode}` : "");
 
     // Final calculations
     const subtotal = State.cart.reduce((acc, item) => acc + item.discountPrice, 0);
@@ -899,7 +903,7 @@ function submitAppointmentBooking() {
         mobile: mobile,
         email: email,
         collectionType: collection,
-        address: collection === "Home Collection" ? address : "",
+        address: collection === "Home Collection" ? fullAddress : "",
         date: date,
         slot: selectedTimeSlotStr,
         tests: State.cart.map(c => c.name),
