@@ -715,7 +715,7 @@ function wizardGoNext() {
         const address = document.getElementById("book-patient-address").value.trim();
         const pincode = document.getElementById("book-patient-pincode") ? document.getElementById("book-patient-pincode").value.trim() : "";
 
-        if (!name || !age || !gender || !mobile || !email || (collection === 'Home Collection' && (!address || !pincode))) {
+        if (!name || !age || !gender || !mobile || (collection === 'Home Collection' && (!address || !pincode))) {
             showToast("Missing Fields", "Please complete all patient demographic data points.");
             return;
         }
