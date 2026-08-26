@@ -1,62 +1,157 @@
-# Bhushan Lab Website - Client Simulation Portal
+# HeritageLens — AI-Powered Cultural Heritage Platform
 
-Welcome to the official, ultra-premium single-page application (SPA) website for **Bhushan Lab**. 
+HeritageLens is a modern, full-stack web platform designed for discovering, understanding, and preserving cultural heritage. Built with a traditional Indian aesthetic (Terracotta `#C85A32`, Cream `#FBF7EE`, Indigo `#1E293B`, Deep Green `#1B4332`, Subtle Gold `#D4AF37`) combined with modern SaaS UI principles, interactive GIS mapping, and AI features.
 
-This repository houses a clean, high-performance, responsive clinical diagnostics website. It is built using **HTML5, modern Vanilla CSS (featuring full CSS variable theme matrices, glassmorphism, responsive grids, and transitions)**, and **modular Vanilla JavaScript**. It has **zero external package dependencies** and operates completely client-side, making it immediately executable in any browser by simply double-clicking `index.html`.
-
----
-
-## 🌟 Premium Features
-
-### 1. Smart Diagnostic Catalog
-- Search and filter diagnostic tests or profiles dynamically (Complete Blood Count, Thyroid profile, Fasting glucose, Lipids, Vitamins, COVID RT-PCR).
-- Filter tests instantly by health categories using visual chips.
-- Clear information on parameters included, turnaround times (TAT), and patient preparation protocols (e.g. fasting guidelines).
-
-### 2. Multi-step Appointment Booking Wizard
-- **Demographics Form**: Gathers patient name, age, gender, contact info, and collection preference (Lab Walk-in vs. Home Sample Collection).
-- **Cart Summary & Coupons**: Automatically applies a **15% Custom Combo Discount** if 3 or more individual tests are added. Supports validation and stacking of custom promotional coupon codes (e.g., `BHUSHAN50`, `WELCOME20`).
-- **Calendar & Slot Picker**: Visual calendar date constraint check (min today) and time slot grid selection.
-- **Success Checkmark**: SVG-animated tick leading to a digital receipt summary ticket containing references and totals.
-
-### 3. Patient Portal
-- Simulated secure login using mobile number & Patient/Booking ID.
-- **Appointments Tracker**: Shows active status logs (*Scheduled*, *Sample Collected*, *Processing*, *Completed*).
-- **Interactive Report Card**: Once clinical reports are released, patients can click to view a high-fidelity diagnostic layout featuring clinical signatures, reference ranges, and **automated color-coded observed flags (Low: Yellow, Normal: Green, High: Red)**.
-- **Biomarker Trends Tracker**: Interactive SVG-rendered line chart mapping historical variations for major markers (Hemoglobin, Sugar, Cholesterol, TSH) over multiple booking timelines! Contains normal-range shading overlays and point metrics labels.
-
-### 4. Admin Management Dashboard
-- **Bookings Status Board**: Full table tracking patient checkouts, paid invoices, address logs, and clinical progress.
-- **State Transition Control**: Update statuses in real-time.
-- **Biomarker Compiler Modal**: Act as a medical technologist! Input numerical clinical findings for patient bookings, save, and instantly release diagnostic reports showing automated healthy markers and trend plots.
-- **Discount Campaigns Panel**: Add new promotional coupon codes, edit parameters, and see them immediately accepted in the booking engine checkout drawer!
-- **Catalog Editor Directory**: Add, modify, or remove diagnostic tests, prices, and guidelines.
+> **Tagline**: *"Discover the stories that built us."*  
+> **Core Concept**: `Explore → Understand → Interact → Preserve`
 
 ---
 
-## 🚀 How to Run the App
+## 🌟 Platform Core Features
 
-1. Navigate to the project root directory.
-2. Locate the [index.html](file:///c:/Users/Adhav%20Sharma/OneDrive/Documents/Lab/index.html) file.
-3. **Double-click `index.html`** to open it instantly in your web browser of choice (Chrome, Edge, Safari, Firefox).
-4. No installation, `npm install`, or server setup required! All data is initialized using realistic mock data, and persistent changes are fully saved inside your browser's `localStorage` (it will remain saved even if you refresh or close the tab).
+### Phase 1 — Architecture & MVP Foundation
+1. **Interactive Home Page**:
+   - Hero section with tagline ("Discover the stories that built us")
+   - Featured cultural highlights (Taj Mahal, Hampi, Madhubani Art, etc.)
+   - 10 Cultural Categories grid (Architecture, Art, Crafts, Cuisine, Music, Dance, Clothing, Festivals, Languages, Folklore)
+   - Live platform statistics counter (Mapped sites, traditions, community stories)
+   - Community stories preview & call to action
+
+2. **Explore Heritage (Interactive Map & Search)**:
+   - Leaflet interactive map with custom location pins
+   - Popup cards containing: Name, Location, Category, Historical background, Cultural significance, Living traditions, and "Ask AI" trigger button
+   - Multi-parameter filtering: State/region search and category filters
+
+3. **Heritage Detail Page**:
+   - Large visual hero banner with category tag & location
+   - Historical background & Cultural significance breakdown
+   - Milestone timeline of historical events
+   - Living traditions & customs
+   - Interesting trivia cards
+   - Bookmark / Favorite toggle (localStorage state)
+   - Integrated AI Storyteller & Cultural Translator modals
+
+4. **Culture Library**:
+   - Categorized catalog spanning all 10 cultural domains
+   - Search bar and entity detail cards
+
+5. **Community Stories**:
+   - Submit local family traditions, recipes, folk stories, old photos, festival experiences, and local history
+   - Interactive likes counter, category filters, and card grid
+
+6. **Gamification & Badges**:
+   - Interactive heritage quizzes with difficulty levels (Easy / Medium / Hard)
+   - Points accumulation & unlocked badges (`Heritage Explorer`, `Culture Keeper`, `Art Enthusiast`, `Heritage Guardian`)
 
 ---
 
-## 🔑 Demonstration Credentials
+### Phase 2 — AI Product Features
+1. **AI Heritage Guide (Conversational Assistant)**:
+   - Dynamic context-aware AI chat assistant
+   - Quick prompt shortcuts ("Why is this place important?", "Tell me its history like a story", "What should I notice when visiting?", "What traditions are connected to it?")
+   - Focus context chip when launched from specific heritage items
 
-To review the patient portal or play around with simulated workflows immediately:
+2. **Personalized Heritage Trip Planner**:
+   - User inputs: Destination, Available time (1 to 7 days), Cultural interests, Budget level, Travel preference
+   - Generates day-by-day itinerary: Places, suggested order, estimated time, cultural explanation, food recommendations, and living tradition highlights
 
-- **Patient Mobile Number**: `9876543210`
-- **Initial Booking ID**: `BL-1001` (Active Completed Report)
-- **Older Booking ID**: `BL-1000` (Older Completed Report for Trend Plotting)
+3. **AI Image / Object Scanner**:
+   - Upload image or select sample presets (Taj Mahal model, Channapatna wooden toy, Madhubani canvas, Kanchipuram silk)
+   - Multi-modal vision analysis: Object identification, region of origin, historical context, cultural significance, related traditions, and interesting facts
+   - **Explicit Confidence Guardrail**: Displays clear confidence ratings (e.g. High Confidence vs. Uncertainty Warning for scores under 75%) to prevent hallucinated historical facts
 
-*Tip: You can also open the "Book Tests" tab, schedule a brand new booking, note your new Booking ID, switch to the "Lab Management" tab, click "Compile Results" to enter values, and log in to the Patient Portal to view the custom generated report!*
+4. **AI Cultural Storyteller**:
+   - Adapts factual heritage history into custom stories
+   - Audience selection: Children (Fun & Imaginative), Students (Educational), Tourists (Captivating), General Readers
+   - Tone selection: Magical Fairytale, Historical Epic, Interactive Quest, Casual Travelogue
+
+5. **Cultural Translator**:
+   - Translates cultural descriptions into regional/local languages (Hindi, Tamil, Bengali, Telugu, Kannada, Malayalam, Marathi, Gujarati, Spanish, French, German)
+   - Preserves cultural terminology with contextual annotations
 
 ---
 
-## 📁 File Structure
-- `index.html`: Unified single-page viewport structure containing layouts, panels, wizards, modals, and print frames.
-- `assets/styles.css`: Deep styling system featuring dark mode configurations, CSS variables, glass cards, sliders, grids, modal backdrops, and `@media print` rules.
-- `assets/app.js`: Master state management, routing system, shopping cart, promo codes validation, SVG trend charts, and admin managers.
-- `assets/logo.png`: Premium generated branding logo.
+### Phase 3 — UI/UX Polish & Hackathon Presentation Readiness
+1. **Flagship AI "Wow Moment" Demo Flow**:
+   - One-click interactive showcase: `Upload Image → AI Identifies Object → Explains Origin → Tells Story → Recommends Related Heritage → Mini Cultural Itinerary`
+2. **Hackathon Pitch Deck Modal**:
+   - Interactive slide deck embedded in navbar (`Problem → Solution → Technology → AI Innovation → Social/Cultural Impact → Future Vision`)
+3. **Dual-Engine Architecture**:
+   - Full FastAPI Python backend with Gemini AI integration
+   - Zero-dependency client-side offline fallback engine ensures 100% reliability during hackathon live demos even without internet or API keys!
+
+---
+
+## 📁 Repository Structure
+
+```
+Lab/
+├── backend/
+│   ├── app/
+│   │   ├── main.py                     # FastAPI Application Entrypoint & CORS
+│   │   ├── config.py                   # App Configuration & Settings
+│   │   ├── database.py                 # SQLAlchemy Database Engine
+│   │   ├── models.py                   # Data Models (HeritageItem, CommunityStory, Quiz, User)
+│   │   ├── schemas.py                  # Pydantic Request/Response Schemas
+│   │   ├── routers/
+│   │   │   ├── heritage.py             # Heritage Sites CRUD API
+│   │   │   ├── stories.py              # Community Stories API & Likes
+│   │   │   ├── quiz.py                 # Quiz Engine API
+│   │   │   └── ai.py                   # AI Services: Chat, Scan, Itinerary, Story, Translate
+│   │   └── services/
+│   │       ├── ai_service.py           # Gemini API Integration & Fallback Engine
+│   │       └── seed.py                 # Database Seed Script (21+ Cultural Entries)
+│   ├── requirements.txt
+│   └── verify.py                       # Python Codebase Syntax Verification
+├── frontend/
+│   ├── index.html                      # HTML Entrypoint with Leaflet & Google Fonts
+│   ├── package.json
+│   ├── tailwind.config.js              # Custom Terracotta & Cultural Palette Theme
+│   ├── src/
+│   │   ├── main.tsx
+│   │   ├── App.tsx                     # Main Router & Modal State Manager
+│   │   ├── types.ts                    # TypeScript Interfaces & Types
+│   │   ├── index.css                   # Custom Glassmorphism & Animations
+│   │   ├── data/
+│   │   │   └── seedData.ts             # 21 Detailed Heritage Entries across 10 Categories
+│   │   ├── services/
+│   │   │   └── api.ts                  # Unified API Client (Backend + Offline Simulator)
+│   │   ├── components/
+│   │   │   ├── Navbar.tsx              # Responsive Navigation & Action Triggers
+│   │   │   ├── Footer.tsx              # Brand Footer
+│   │   │   ├── MapComponent.tsx        # Leaflet Interactive Map Component
+│   │   │   ├── StorytellerModal.tsx    # AI Storyteller Modal
+│   │   │   ├── TranslatorModal.tsx     # Cultural Translator Modal
+│   │   │   ├── PresentationModal.tsx   # Hackathon Pitch Deck
+│   │   │   └── WowMomentModal.tsx      # Flagship AI Demo Showcase Flow
+│   │   └── pages/
+│   │       ├── Home.tsx                # Hero, Categories, Featured, Live Stats
+│   │       ├── Explore.tsx             # Interactive Map, Search, Filters
+│   │       ├── Detail.tsx              # Comprehensive Heritage Detail Page
+│   │       ├── Library.tsx             # Culture Library by Domain
+│   │       ├── Guide.tsx               # AI Conversational Assistant
+│   │       ├── Scan.tsx                # AI Image Scanner with Confidence Guardrails
+│   │       ├── Stories.tsx             # Community Story Submissions & Grid
+│   │       ├── Quiz.tsx                # Gamification Quizzes, Points & Badges
+│   │       └── TripPlannerPage.tsx     # Personalized AI Trip Planner
+│   └── vite.config.ts
+└── index.html                          # Root redirect to frontend
+```
+
+---
+
+## 🚀 Running the Project
+
+### Frontend Development Server
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Backend Python API Server
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
